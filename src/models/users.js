@@ -1,0 +1,82 @@
+const dbPool = require("../config/database");
+
+const getUserByEmail = (email) => {
+  const sqlQuery = "SELECT * FROM users WHERE email = ?";
+  return dbPool.execute(sqlQuery, [email]);
+};
+
+// READ - GET
+const getAllUsers = () => {
+  const SQLQuery = "SELECT * FROM users";
+  return dbPool.execute(SQLQuery);
+};
+
+// READ - GET BY ID
+const getUserById = (id) => {
+  const SQLQuery = `SELECT * FROM users WHERE id = ${id}`;
+  return dbPool.execute(SQLQuery);
+};
+
+// CREATE USER
+const createUsers = (data) => {
+  const sqlQuery = `
+    INSERT INTO users (nama, email, role, password)
+    VALUES (?, ?, ?, ?)
+  `;
+  const values = [data.nama, data.email, data.role, data.password];
+  return dbPool.execute(sqlQuery, values);
+};
+
+// UPDATE USER
+const updateUsers = (id, data) => {
+  // Dynamically build query berdasarkan field yang dikirim
+  const fields = [];
+  const values = [];
+
+  if (data.nama) {
+    fields.push("nama = ?");
+    values.push(data.nama);
+  }
+  if (data.email) {
+    fields.push("email = ?");
+    values.push(data.email);
+  }
+  if (data.role) {
+    fields.push("role = ?");
+    values.push(data.role);
+  }
+  if (data.password) {
+    fields.push("password = ?");
+    values.push(data.password);
+  }
+
+  // Jika tidak ada field diubah
+  if (fields.length === 0) {
+    return Promise.resolve([{ affectedRows: 0 }]);
+  }
+
+  const sqlQuery = `
+    UPDATE users 
+    SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP 
+    WHERE id = ?
+  `;
+
+  values.push(id);
+
+  return dbPool.execute(sqlQuery, values);
+};
+
+// DELETE
+const deleteUsers = (id) => {
+  const SQLQuery = "DELETE FROM users WHERE id = ?";
+  return dbPool.execute(SQLQuery, [id]);
+};
+
+module.exports = {
+  getUserByEmail,
+  getAllUsers,
+  getUserById,
+  createUsers,
+  updateUsers,
+  deleteUsers,
+};
