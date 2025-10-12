@@ -1,20 +1,43 @@
 require('dotenv').config();
-const PORT = process.env.PORT || 4000;
 const express = require('express');
+const cors = require('cors');
+const path = require('path');
+
+const PORT = process.env.PORT || 4000;
 
 const usersRoutes = require('./routes/users');
+const pengurusRoutes = require('./routes/pengurus');
+const divisiRoutes = require("./routes/divisi");
+const beritaRoutes = require('./routes/berita');
 const middlewareLogRequest = require('./middleware/logs');
 const basicAuth = require('./middleware/basicAuth');
 
 const app = express();
 
-app.use(basicAuth);
+// 🟢 Izinkan semua origin (CORS)
+app.use(cors());
 
-app.use(middlewareLogRequest);
+// 🧩 JSON parser
 app.use(express.json());
 
+// 🖼️ Akses folder gambar tanpa auth
+app.use('/image', express.static(path.join(process.cwd(), 'public', 'image')));
+
+// 🔒 Auth & log middleware (kecuali untuk /image)
+app.use((req, res, next) => {
+  if (req.path.startsWith('/image')) {
+    return next(); // lewati auth dan log untuk folder /image
+  }
+  basicAuth(req, res, () => middlewareLogRequest(req, res, next));
+});
+
+// 🧩 Routing
+app.use('/berita', beritaRoutes);
+app.use('/pengurus', pengurusRoutes);
+app.use("/divisi", divisiRoutes);
 app.use('/users', usersRoutes);
 
-app.listen(PORT, ()=>{
-    console.log(`Server is running on port ${PORT}`);
-})
+// 🚀 Jalankan server
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
