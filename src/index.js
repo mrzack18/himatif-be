@@ -9,6 +9,7 @@ const usersRoutes = require('./routes/users');
 const pengurusRoutes = require('./routes/pengurus');
 const divisiRoutes = require("./routes/divisi");
 const beritaRoutes = require('./routes/berita');
+const authRoutes = require('./routes/auth');
 const middlewareLogRequest = require('./middleware/logs');
 const basicAuth = require('./middleware/basicAuth');
 
@@ -36,6 +37,7 @@ app.use('/berita', beritaRoutes);
 app.use('/pengurus', pengurusRoutes);
 app.use("/divisi", divisiRoutes);
 app.use('/users', usersRoutes);
+app.use('/auth', authRoutes);
 
 // 🚀 Jalankan server
 app.listen(PORT, () => {
