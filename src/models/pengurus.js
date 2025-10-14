@@ -25,11 +25,23 @@ const getPengurusById = (id) => {
 // CREATE
 const createPengurus = (data) => {
   const sqlQuery = `
-    INSERT INTO pengurus (nama, jabatan, foto, kutipan, instagram, linkedin, status, periode, divisi_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO pengurus (
+      nama,
+      nama_panggilan,
+      jabatan,
+      foto,
+      kutipan,
+      instagram,
+      linkedin,
+      status,
+      periode,
+      divisi_id
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
   const values = [
     data.nama,
+    data.nama_panggilan, // 🟢 field baru
     data.jabatan,
     data.foto,
     data.kutipan,
@@ -48,6 +60,7 @@ const updatePengurus = (id, data) => {
   const values = [];
 
   if (data.nama) { fields.push('nama = ?'); values.push(data.nama); }
+  if (data.nama_panggilan) { fields.push('nama_panggilan = ?'); values.push(data.nama_panggilan); } // 🟢 field baru
   if (data.jabatan) { fields.push('jabatan = ?'); values.push(data.jabatan); }
   if (data.foto) { fields.push('foto = ?'); values.push(data.foto); }
   if (data.kutipan) { fields.push('kutipan = ?'); values.push(data.kutipan); }

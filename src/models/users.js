@@ -13,17 +13,17 @@ const getAllUsers = () => {
 
 // READ - GET BY ID
 const getUserById = (id) => {
-  const SQLQuery = `SELECT * FROM users WHERE id = ${id}`;
+  const SQLQuery = `SELECT * FROM users WHERE user_id = ${id}`;
   return dbPool.execute(SQLQuery);
 };
 
 // CREATE USER
 const createUsers = (data) => {
   const sqlQuery = `
-    INSERT INTO users (nama, email, role, password)
+    INSERT INTO users (full_name, email, role, password)
     VALUES (?, ?, ?, ?)
   `;
-  const values = [data.nama, data.email, data.role, data.password];
+  const values = [data.full_name, data.email, data.role, data.password];
   return dbPool.execute(sqlQuery, values);
 };
 
@@ -33,9 +33,9 @@ const updateUsers = (id, data) => {
   const fields = [];
   const values = [];
 
-  if (data.nama) {
-    fields.push("nama = ?");
-    values.push(data.nama);
+  if (data.full_name) {
+    fields.push("full_name = ?");
+    values.push(data.full_name);
   }
   if (data.email) {
     fields.push("email = ?");
@@ -58,7 +58,7 @@ const updateUsers = (id, data) => {
   const sqlQuery = `
     UPDATE users 
     SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP 
-    WHERE id = ?
+    WHERE user_id = ?
   `;
 
   values.push(id);

@@ -21,6 +21,10 @@ app.use(cors());
 // 🧩 JSON parser
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({ message: 'API aktif' });
+});
+
 // 🖼️ Akses folder gambar tanpa auth
 app.use('/image', express.static(path.join(process.cwd(), 'public', 'image')));
 
