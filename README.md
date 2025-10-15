@@ -1,97 +1,127 @@
-🧩 Himatif Backend
+# 🧩 Himatif Backend
+Himatif Project Management Backend
 
-Himatif web Backend
+---
 
-🚀 Setup Langkah Demi Langkah
-1️⃣ Buat Database
+## 🚀 Setup Langkah Demi Langkah
 
-Buka phpMyAdmin atau terminal MySQL, lalu jalankan:
+### 1️⃣ Buat Database
 
+Buka **phpMyAdmin** atau terminal MySQL, lalu jalankan:
+
+```sql
 CREATE DATABASE db_himatif_web;
+```
 
-2️⃣ Import File SQL
+---
 
-Jika kamu sudah memiliki file db_himatif_web.sql, lakukan salah satu cara berikut:
+### 2️⃣ Import File SQL
 
-Via phpMyAdmin:
+Jika kamu sudah memiliki file `db_himatif_web.sql`, lakukan salah satu cara berikut:
 
-Pilih database db_himatif_web
+**Via phpMyAdmin:**
+1. Pilih database `db_himatif_web`
+2. Klik tab **Import**
+3. Upload file `db_himatif_web.sql`
+4. Klik **Go**
 
-Klik tab Import
-
-Upload file db_himatif_web.sql
-
-Klik Go
-
-Atau via terminal:
-
+**Atau via terminal:**
+```bash
 mysql -u root db_himatif_web < db_himatif_web.sql
+```
 
-3️⃣ Konfigurasi File .env
+---
 
-Ubah nama file .env-example menjadi .env, lalu isi dengan:
+### 3️⃣ Konfigurasi File `.env`
 
+Ubah nama file `.env-example` menjadi `.env`, lalu isi dengan:
+
+```
 PORT=4000
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=db_himatif_web
+```
 
+> ⚠️ Jangan upload file `.env` ke GitHub karena berisi data sensitif.
 
-⚠️ Jangan upload file .env ke GitHub karena berisi data sensitif.
+---
 
-4️⃣ Install Dependensi
+### 4️⃣ Install Dependensi
 
 Pastikan berada di folder root project, lalu jalankan:
 
+```bash
 npm install
-
+```
 
 Atau singkatnya:
 
+```bash
 npm i
+```
 
-5️⃣ Jalankan Server
+---
+
+### 5️⃣ Jalankan Server
 
 Untuk menjalankan backend:
 
+```bash
 npm start
+```
 
+Atau (jika menggunakan `nodemon` untuk mode development):
 
-Atau (jika menggunakan nodemon untuk mode development):
-
+```bash
 npm run dev
+```
 
-6️⃣ Cek Server
+---
+
+### 6️⃣ Cek Server
 
 Buka browser dan akses:
 
+```
 http://localhost:4000
-
+```
 
 Jika berhasil, terminal akan menampilkan pesan seperti:
 
+```
 Server running on port 4000
 Connected to database db_himatif_web
+```
 
-7️⃣ (Opsional) Tes Endpoint API
+---
+
+### 7️⃣ (Opsional) Tes Endpoint API
 
 Coba akses endpoint contoh seperti:
 
+```
 http://localhost:4000/api/users
+```
 
-📄 Rangkuman
-Tahap	Perintah / Aksi
-Buat Database	CREATE DATABASE db_himatif_web;
-Import SQL	mysql -u root db_himatif_web < file.sql
-Buat File .env	Isi variabel koneksi DB
-Install Dependensi	npm install
-Jalankan Server	npm start
+---
 
-💡 Catatan:
+## 📄 Rangkuman
 
-Pastikan Node.js sudah terinstal di komputer kamu.
+| Tahap | Perintah / Aksi |
+|-------|------------------|
+| Buat Database | `CREATE DATABASE db_himatif_web;` |
+| Import SQL | `mysql -u root db_himatif_web < file.sql` |
+| Buat File `.env` | Isi variabel koneksi DB |
+| Install Dependensi | `npm install` |
+| Jalankan Server | `npm start` |
 
-Gunakan npm run dev untuk auto-reload (jika nodemon tersedia).
+---
 
-File .env wajib ada sebelum menjalankan server.
+💡 **Catatan:**
+- Pastikan Node.js sudah terinstal di komputer kamu.
+- Gunakan `npm run dev` untuk auto-reload (jika `nodemon` tersedia).
+- File `.env` wajib ada sebelum menjalankan server.
+
+---
