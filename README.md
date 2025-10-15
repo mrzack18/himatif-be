@@ -1,6 +1,30 @@
 # 🧩 Himatif Backend
 Himatif Web Backend
 
+### Install Node.js (LTS v22)
+
+1. Buka situs resmi Node.js:  
+   👉 [https://nodejs.org/en](https://nodejs.org/en)
+2. Pilih **LTS (Long Term Support)** — biasanya versi **22.x.x**
+3. Download sesuai OS kamu:
+   - **Windows** → `node-v22.x.x-x64.msi`
+   - **Mac/Linux** → gunakan installer sesuai sistem
+4. Jalankan installer → klik *Next* terus sampai selesai.
+5. Setelah selesai, buka terminal (CMD / PowerShell / VS Code Terminal) dan cek:
+
+```bash
+node -v
+npm -v
+```
+
+Contoh output:
+```
+node v22.3.0
+npm 10.8.2
+```
+
+✅ Artinya Node.js dan NPM sudah siap digunakan.
+
 ---
 
 ## 🚀 Setup Langkah Demi Langkah
