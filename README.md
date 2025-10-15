@@ -71,13 +71,6 @@ Untuk menjalankan backend:
 ```bash
 npm start
 ```
-
-Atau (jika menggunakan `nodemon` untuk mode development):
-
-```bash
-npm run dev
-```
-
 ---
 
 ### 6️⃣ Cek Server
@@ -91,18 +84,7 @@ http://localhost:4000
 Jika berhasil, terminal akan menampilkan pesan seperti:
 
 ```
-Server running on port 4000
-Connected to database db_himatif_web
-```
-
----
-
-### 7️⃣ (Opsional) Tes Endpoint API
-
-Coba akses endpoint contoh seperti:
-
-```
-http://localhost:4000/api/users
+{"message":"API aktif"}
 ```
 
 ---
