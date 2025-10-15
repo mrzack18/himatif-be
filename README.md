@@ -1,6 +1,6 @@
 🧩 Himatif Backend
 
-Himatif Project Management Backend
+Himatif web Backend
 
 🚀 Setup Langkah Demi Langkah
 1️⃣ Buat Database
