@@ -27,7 +27,7 @@ Jika kamu sudah memiliki file `himatif_web.sql`, lakukan salah satu cara berikut
 
 **Atau via terminal:**
 ```bash
-mysql -u root db_himatif_web < db_himatif_web.sql
+mysql -u root db_himatif_web < himatif_web.sql
 ```
 
 ---
