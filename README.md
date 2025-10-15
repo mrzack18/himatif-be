@@ -17,12 +17,12 @@ CREATE DATABASE db_himatif_web;
 
 ### 2️⃣ Import File SQL
 
-Jika kamu sudah memiliki file `db_himatif_web.sql`, lakukan salah satu cara berikut:
+Jika kamu sudah memiliki file `himatif_web.sql`, lakukan salah satu cara berikut:
 
 **Via phpMyAdmin:**
 1. Pilih database `db_himatif_web`
 2. Klik tab **Import**
-3. Upload file `db_himatif_web.sql`
+3. Upload file `himatif_web.sql`
 4. Klik **Go**
 
 **Atau via terminal:**
