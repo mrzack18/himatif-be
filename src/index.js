@@ -11,39 +11,47 @@ const divisiRoutes = require("./routes/divisi");
 const beritaRoutes = require('./routes/berita');
 const authRoutes = require('./routes/auth');
 const middlewareLogRequest = require('./middleware/logs');
-const basicAuth = require('./middleware/basicAuth');
+const verifyToken = require('./middleware/verifyToken');
 
 const app = express();
 
-// 🟢 Izinkan semua origin (CORS)
+// ✅ Izinkan semua origin (CORS)
 app.use(cors());
-
-// 🧩 JSON parser
 app.use(express.json());
 
+// ✅ Root endpoint
 app.get('/', (req, res) => {
   res.json({ message: 'API aktif' });
 });
 
-// 🖼️ Akses folder gambar tanpa auth
+// ✅ Folder publik (gambar, file, dsb)
 app.use('/image', express.static(path.join(process.cwd(), 'public', 'image')));
 
-// 🔒 Auth & log middleware (kecuali untuk /image)
+// ✅ Middleware Global
 app.use((req, res, next) => {
-  if (req.path.startsWith('/image')) {
-    return next(); // lewati auth dan log untuk folder /image
+  // 1️⃣ Public route (tanpa auth)
+  const isPublicRoute =
+    req.path.startsWith('/auth') ||          // login/register
+    req.path.startsWith('/image') ||         // folder public
+    (req.method === 'GET' && req.path.startsWith('/berita')) || // berita GET publik
+    (req.method === 'GET' && req.path.startsWith('/pengurus')); // pengurus GET publik
+
+  if (isPublicRoute) {
+    return next();
   }
-  basicAuth(req, res, () => middlewareLogRequest(req, res, next));
+
+  // 2️⃣ Private route → harus lewat verifyToken dan log
+  verifyToken(req, res, () => middlewareLogRequest(req, res, next));
 });
 
-// 🧩 Routing
+// ✅ Routes
+app.use('/auth', authRoutes);
 app.use('/berita', beritaRoutes);
 app.use('/pengurus', pengurusRoutes);
 app.use("/divisi", divisiRoutes);
 app.use('/users', usersRoutes);
-app.use('/auth', authRoutes);
 
-// 🚀 Jalankan server
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+// ✅ Jalankan server
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on http://localhost:${PORT}`);
 });

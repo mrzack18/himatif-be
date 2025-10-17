@@ -1,11 +1,11 @@
 const usersModel = require("../models/users");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Validasi input
     if (!email || !password) {
       return res.status(400).json({
         statusCode: 400,
@@ -13,7 +13,6 @@ const loginUser = async (req, res) => {
       });
     }
 
-    // Cari user berdasarkan email
     const [rows] = await usersModel.getUserByEmail(email);
     const user = rows[0];
 
@@ -24,9 +23,7 @@ const loginUser = async (req, res) => {
       });
     }
 
-    // Cek kecocokan password
     const isMatch = await bcrypt.compare(password, user.password);
-
     if (!isMatch) {
       return res.status(401).json({
         statusCode: 401,
@@ -34,13 +31,21 @@ const loginUser = async (req, res) => {
       });
     }
 
-    // Hilangkan password dari response
+    // Hapus password sebelum kirim ke frontend
     const { password: _, ...userData } = user;
+
+    // 🔥 Buat JWT token
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: '6h' } // Token berlaku 6 jam
+    );
 
     return res.status(200).json({
       statusCode: 200,
       message: "Login berhasil",
       data: userData,
+      token, // kirim token ke frontend
     });
   } catch (err) {
     console.error("Error loginUser:", err);
