@@ -13,8 +13,8 @@ const getAllUsers = () => {
 
 // READ - GET BY ID
 const getUserById = (id) => {
-  const SQLQuery = `SELECT * FROM users WHERE user_id = ${id}`;
-  return dbPool.execute(SQLQuery);
+  const SQLQuery = "SELECT * FROM users WHERE user_id = ?";
+  return dbPool.execute(SQLQuery, [id]);
 };
 
 // CREATE USER
@@ -68,7 +68,7 @@ const updateUsers = (id, data) => {
 
 // DELETE
 const deleteUsers = (id) => {
-  const SQLQuery = "DELETE FROM users WHERE id = ?";
+  const SQLQuery = "DELETE FROM users WHERE user_id = ?";
   return dbPool.execute(SQLQuery, [id]);
 };
 

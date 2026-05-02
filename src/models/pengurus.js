@@ -41,15 +41,15 @@ const createPengurus = (data) => {
   `;
   const values = [
     data.nama,
-    data.nama_panggilan, // 🟢 field baru
+    data.nama_panggilan || null,
     data.jabatan,
-    data.foto,
-    data.kutipan,
-    data.instagram,
-    data.linkedin,
+    data.foto || null,
+    data.kutipan || null,
+    data.instagram || null,
+    data.linkedin || null,
     data.status || 'aktif',
     data.periode,
-    data.divisi_id,
+    data.divisi_id || null,
   ];
   return dbPool.execute(sqlQuery, values);
 };
@@ -59,16 +59,17 @@ const updatePengurus = (id, data) => {
   const fields = [];
   const values = [];
 
-  if (data.nama) { fields.push('nama = ?'); values.push(data.nama); }
-  if (data.nama_panggilan) { fields.push('nama_panggilan = ?'); values.push(data.nama_panggilan); } // 🟢 field baru
-  if (data.jabatan) { fields.push('jabatan = ?'); values.push(data.jabatan); }
-  if (data.foto) { fields.push('foto = ?'); values.push(data.foto); }
-  if (data.kutipan) { fields.push('kutipan = ?'); values.push(data.kutipan); }
-  if (data.instagram) { fields.push('instagram = ?'); values.push(data.instagram); }
-  if (data.linkedin) { fields.push('linkedin = ?'); values.push(data.linkedin); }
-  if (data.status) { fields.push('status = ?'); values.push(data.status); }
-  if (data.periode) { fields.push('periode = ?'); values.push(data.periode); }
-  if (data.divisi_id) { fields.push('divisi_id = ?'); values.push(data.divisi_id); }
+  // Update fields if they are present in data
+  if (data.nama !== undefined) { fields.push('nama = ?'); values.push(data.nama); }
+  if (data.nama_panggilan !== undefined) { fields.push('nama_panggilan = ?'); values.push(data.nama_panggilan || null); }
+  if (data.jabatan !== undefined) { fields.push('jabatan = ?'); values.push(data.jabatan); }
+  if (data.foto !== undefined) { fields.push('foto = ?'); values.push(data.foto || null); }
+  if (data.kutipan !== undefined) { fields.push('kutipan = ?'); values.push(data.kutipan || null); }
+  if (data.instagram !== undefined) { fields.push('instagram = ?'); values.push(data.instagram || null); }
+  if (data.linkedin !== undefined) { fields.push('linkedin = ?'); values.push(data.linkedin || null); }
+  if (data.status !== undefined) { fields.push('status = ?'); values.push(data.status); }
+  if (data.periode !== undefined) { fields.push('periode = ?'); values.push(data.periode); }
+  if (data.divisi_id !== undefined) { fields.push('divisi_id = ?'); values.push(data.divisi_id || null); }
 
   if (fields.length === 0) return Promise.resolve([{ affectedRows: 0 }]);
 

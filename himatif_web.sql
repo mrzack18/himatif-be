@@ -44,6 +44,26 @@ CREATE TABLE `berita` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `registrasi_anggota`
+--
+
+CREATE TABLE `registrasi_anggota` (
+  `id` int NOT NULL,
+  `nama_lengkap` varchar(255) NOT NULL,
+  `nim` varchar(20) NOT NULL,
+  `angkatan` varchar(10) NOT NULL,
+  `kelas` varchar(50) DEFAULT NULL,
+  `email` varchar(255) NOT NULL,
+  `no_whatsapp` varchar(20) NOT NULL,
+  `alasan_bergabung` text NOT NULL,
+  `status` enum('pending','approved','rejected') DEFAULT 'pending',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `divisi`
 --
 
@@ -139,6 +159,14 @@ ALTER TABLE `divisi`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `registrasi_anggota`
+--
+ALTER TABLE `registrasi_anggota`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nim` (`nim`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
 -- Indexes for table `pengurus`
 --
 ALTER TABLE `pengurus`
@@ -169,6 +197,12 @@ ALTER TABLE `berita`
 --
 ALTER TABLE `divisi`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `registrasi_anggota`
+--
+ALTER TABLE `registrasi_anggota`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `pengurus`

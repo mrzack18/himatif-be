@@ -46,6 +46,7 @@ const createPengurus = async (req, res) => {
     await pengurusModel.createPengurus(data);
     res.json({ message: "Create pengurus success" });
   } catch (error) {
+    console.error("Error creating pengurus:", error);
     res.status(500).json({ message: "Internal Server Error", error });
   }
 };
@@ -79,6 +80,7 @@ const updatePengurus = async (req, res) => {
 
     res.json({ message: "Update pengurus success" });
   } catch (error) {
+    console.error("Error updating pengurus:", error);
     res.status(500).json({ message: "Internal Server Error", error });
   }
 };

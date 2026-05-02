@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const beritaController = require('../controller/berita');
 const uploadTo = require('../middleware/multer');
+const authorize = require('../middleware/authorize');
 
 // Middleware upload khusus folder berita
 const uploadBerita = uploadTo('berita');
@@ -16,12 +17,12 @@ router.get('/:id', beritaController.getBeritaById);
 router.get("/slug/:slug", beritaController.getBeritaBySlug);
 
 // CREATE (dengan upload foto)
-router.post('/', uploadBerita.single('foto'), beritaController.createBerita);
+router.post('/', authorize(['admin', 'informasi']), uploadBerita.single('foto'), beritaController.createBerita);
 
 // UPDATE (dengan upload foto)
-router.put('/:id', uploadBerita.single('foto'), beritaController.updateBerita);
+router.post('/:id', authorize(['admin', 'informasi']), uploadBerita.single('foto'), beritaController.updateBerita);
 
 // DELETE
-router.delete('/:id', beritaController.deleteBerita);
+router.delete('/:id', authorize(['admin', 'informasi']), beritaController.deleteBerita);
 
 module.exports = router;
